@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>काव्य मंच</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--ink:#1d1b3a;--soft:#5d5b78;--line:#dcdcea;--hero:#27215c;--gold:#f5a623;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12111f;--card:#1c1a30;--ink:#eeecfa;--soft:#aaa7c6;--line:#35324f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12111f;--card:#1c1a30;--ink:#eeecfa;--soft:#aaa7c6;--line:#35324f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,sans-serif}
+header{background:var(--hero);color:#fff;text-align:center;padding:36px 20px 44px;border-bottom:6px solid var(--gold)}
+h1,h2,.v{font-family:'Tiro Devanagari Hindi',serif;font-weight:400}
+h1{font-size:2.8rem;margin:0}#feat{font-size:1.35rem;white-space:pre-line;margin:20px auto 6px;max-width:38rem}
+main{max-width:980px;margin:auto;padding:20px}
+button,input,textarea{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button{cursor:pointer}.go{background:var(--gold);border-color:var(--gold);color:#1d1b3a;font-weight:600}
+:focus-visible{outline:3px solid var(--gold)}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input,textarea{width:100%;margin-bottom:10px}
+#list{columns:2 320px;column-gap:18px}
+article{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:4px 4px 16px 16px;padding:18px;margin-bottom:18px}
+h2{margin:0;font-size:1.3rem}.v{white-space:pre-line;font-size:1.15rem;line-height:1.9;overflow-wrap:anywhere}small{color:var(--soft)}
+article button{padding:3px 10px;margin:4px 6px 0 0}
+dialog{width:min(520px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+</style></head><body>
+<header><h1>काव्य मंच</h1><div id="feat" class="v">शब्द आपके, मंच सबका।</div><p><button id="next">दूसरी पंक्तियाँ</button> <button id="new" class="go">कविता लिखें</button> <button id="auth">Google से Sign in</button> <button id="seed" hidden>शुरुआती कविताएँ जोड़ें</button></p></header>
+<main>
+<input id="q" placeholder="कविता या कवि खोजें (Search)" aria-label="खोजें">
+<div id="tabs"></div><p id="msg" role="status">कविताएँ लोड हो रही हैं…</p><div id="list"></div>
+</main>
+<dialog id="dlg"><h2 id="dh">कविता लिखें</h2>
+<input id="t" placeholder="शीर्षक (Title)" maxlength="120">
+<input id="p" placeholder="कवि का नाम (Poet)" maxlength="60">
+<textarea id="x" rows="8" placeholder="अपनी कविता यहाँ लिखें" maxlength="4000"></textarea>
+<small>केवल अपनी या कॉपीराइट-मुक्त रचना पोस्ट करें।</small><p id="err"></p>
+<button id="save" class="go">Post करें</button> <button id="close">बंद करें</button></dialog>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+// 1. अपनी Firebase config यहाँ चिपकाएँ
+const firebaseConfig = {
+  apiKey: "AIzaSyDYJyS8c_Y0UEus5wE6FEynG1d4v55RfBQ",
+  authDomain: "kavya-manch.firebaseapp.com",
+  projectId: "kavya-manch",
+  storageBucket: "kavya-manch.firebasestorage.app",
+  messagingSenderId: "46057215095",
+  appId: "1:46057215095:web:805f0365cbd9a5c18ce272",
+  measurementId: "G-4Z167GHNP3"
+};
+// 2. अपना User UID यहाँ लिखें (firestore.rules में भी)
+const ADMIN_UID="PASTE_ADMIN_UID";
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const SEEDS=[
+["कबीर","बुरा जो देखन मैं चला","बुरा जो देखन मैं चला, बुरा न मिलिया कोय।\nजो दिल खोजा आपना, मुझसे बुरा न कोय॥"],
+["कबीर","ढाई आखर प्रेम का","पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय।\nढाई आखर प्रेम का, पढ़े सो पंडित होय॥"],
+["रहीम","धागा प्रेम का","रहिमन धागा प्रेम का, मत तोरो चटकाय।\nटूटे पे फिर ना जुरे, जुरे गाँठ परि जाय॥"],
+["मिर्ज़ा ग़ालिब","हज़ारों ख़्वाहिशें","हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले\nबहुत निकले मिरे अरमान लेकिन फिर भी कम निकले"],
+["भारतेंदु हरिश्चंद्र","निज भाषा","निज भाषा उन्नति अहै, सब उन्नति को मूल।\nबिन निज भाषा-ज्ञान के, मिटत न हिय को सूल॥"],
+["रामधारी सिंह दिनकर","दिनकर: एक परिचय","राष्ट्रकवि दिनकर (1908–1974) वीर रस और ओज के कवि थे।\nप्रमुख कृतियाँ: रश्मिरथी, कुरुक्षेत्र, हुंकार और उर्वशी।\nउर्वशी के लिए उन्हें ज्ञानपीठ पुरस्कार मिला।"],
+["मंच की रचना","उठो, समय पुकारता (वीर रस)","उठो कि रात ढल चुकी, समय तुम्हें पुकारता,\nवही शिखर को चूमता, जो हार को नकारता।\nन भाग्य की लकीर से, न भीख से, न दान से,\nमनुष्य का उदय हुआ सदा स्व-स्वाभिमान से।"]
+];
+const $=i=>document.getElementById(i);
+let uid=null,admin=false,posts=[],cat='सभी',editing=null,fi=0;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
+const all=()=>[...posts].sort((a,b)=>b.at-a.at);
+function btn(label,fn){const b=el('button',label);b.onclick=()=>fn(b);return b}
+function render(){
+ const a=all(),q=$('q').value.toLowerCase();
+ const cats=['सभी',...new Set(a.map(p=>p.poet))];if(!cats.includes(cat))cat='सभी';
+ $('tabs').replaceChildren(...cats.map(c=>{const b=btn(c,()=>{cat=c;render()});b.setAttribute('aria-pressed',c===cat);return b}));
+ const shown=a.filter(p=>(cat==='सभी'||p.poet===cat)&&(p.title+p.poet+p.text).toLowerCase().includes(q));
+ $('msg').textContent=shown.length?'':'यहाँ अभी कोई कविता नहीं है। पहली कविता आप लिखें।';
+ $('list').replaceChildren(...shown.map(p=>{
+  const c=el('article');c.append(el('h2',p.title),el('small',p.poet+''),el('p',p.text,'v'));
+  c.append(btn('कॉपी करें',b=>navigator.clipboard.writeText(p.text+'\n— '+p.poet).then(()=>b.textContent='कॉपी हो गया',()=>b.textContent='कॉपी नहीं हुआ')));
+  if(admin||p.owner===uid&&uid){
+   c.append(btn('बदलें',()=>open(p)),btn('हटाएँ',async b=>{
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='पक्का हटाएँ?';return}
+    try{await deleteDoc(doc(db,'posts',p.id))}catch(e){b.textContent='हटाने की अनुमति नहीं'}}));
+  }
+  return c}));
+}
+function open(p){
+ if(!uid){$('msg').textContent='कविता लिखने के लिए पहले Sign in करें।';return}
+ editing=p||null;$('dh').textContent=p?'कविता बदलें':'कविता लिखें';$('t').value=p?p.title:'';$('p').value=p?p.poet:'';$('x').value=p?p.text:'';$('err').textContent='';$('dlg').showModal()}
+$('new').onclick=()=>open();$('close').onclick=()=>$('dlg').close();$('q').oninput=render;
+$('next').onclick=()=>{const a=all();if(a.length){const p=a[fi++%a.length];$('feat').textContent=p.text.split('\n').slice(0,2).join('\n')+'\n— '+p.poet}};
+$('auth').onclick=()=>(uid?signOut(auth):signInWithPopup(auth,new GoogleAuthProvider())).catch(e=>$('msg').textContent='Sign in नहीं हुआ: '+e.code);
+$('save').onclick=async()=>{
+ const title=$('t').value.trim(),poet=$('p').value.trim(),text=$('x').value.trim();
+ if(!title||!poet||!text){$('err').textContent='शीर्षक, कवि और कविता तीनों भरें।';return}
+ $('save').disabled=true;
+ const data={title,poet,text,at:editing?editing.at:Date.now(),owner:editing?editing.owner:uid};
+ try{await(editing?setDoc(doc(db,'posts',editing.id),data):addDoc(collection(db,'posts'),data));$('dlg').close()}
+ catch(e){$('err').textContent='सेव नहीं हुआ: '+e.code}
+ $('save').disabled=false;
+};
+const seedButton=()=>$('seed').hidden=!(admin&&!posts.length);
+$('seed').onclick=()=>SEEDS.forEach(([poet,title,text],i)=>setDoc(doc(db,'posts','seed'+i),{poet,title,text,at:7-i,owner:uid}).catch(e=>$('msg').textContent='जोड़ नहीं पाए: '+e.code));
+onAuthStateChanged(auth,u=>{uid=u?u.uid:null;admin=uid===ADMIN_UID;$('auth').textContent=u?'Sign out':'Google से Sign in';seedButton();render();if(u)console.log('UID:',uid)});
+onSnapshot(collection(db,'posts'),s=>{posts=s.docs.map(d=>({...d.data(),id:d.id}));render();seedButton()},e=>$('msg').textContent='कविताएँ लोड नहीं हुईं: '+e.code);
+</script></body></html>
