@@ -1,45 +1,43 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>काव्य मंच</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>काव्य मंच</title><meta name="description" content="अपनी कविता साझा करें और कवियों की रचनाएँ पढ़ें।">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
-:root{--bg:#f7f8fc;--card:#fff;--ink:#1d1b3a;--soft:#5d5b78;--line:#dcdcea;--hero:#27215c;--gold:#f5a623;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12111f;--card:#1c1a30;--ink:#eeecfa;--soft:#aaa7c6;--line:#35324f;color-scheme:dark}}
+:root{--bg:#f7f8fc;--card:#fff;--ink:#1d1b3a;--soft:#5d5b78;--line:#dcdcea;--hero:#27215c;--gold:#f5a623;color-scheme:light}
 :root[data-theme=dark]{--bg:#12111f;--card:#1c1a30;--ink:#eeecfa;--soft:#aaa7c6;--line:#35324f;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,sans-serif}
-header{background:var(--hero);color:#fff;text-align:center;padding:36px 20px 44px;border-bottom:6px solid var(--gold)}
-h1,h2,.v{font-family:'Tiro Devanagari Hindi',serif;font-weight:400}
-h1{font-size:2.8rem;margin:0}#feat{font-size:1.35rem;white-space:pre-line;margin:20px auto 6px;max-width:38rem}
-main{max-width:980px;margin:auto;padding:20px}
-button,input,textarea{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
-button{cursor:pointer}.go{background:var(--gold);border-color:var(--gold);color:#1d1b3a;font-weight:600}
-:focus-visible{outline:3px solid var(--gold)}
-#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+h1,h2,.v{font-family:'Tiro Devanagari Hindi',serif;font-weight:400}a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:2;background:var(--hero);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-bottom:4px solid var(--gold)}
+.brand{font:1.5rem 'Tiro Devanagari Hindi',serif;margin-right:auto}#links{display:flex;gap:16px}#menu{display:none}nav button{background:none;color:#fff;border-color:#ffffff55}
+button,input,textarea{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px}button{cursor:pointer}
+.go{background:var(--gold);border-color:var(--gold);color:#1d1b3a;font-weight:600}:focus-visible{outline:3px solid var(--gold)}
+main{flex:1;width:100%;max-width:1000px;margin:auto;padding:20px}h1{font-size:2rem;margin:8px 0}
 input,textarea{width:100%;margin-bottom:10px}
-#list{columns:2 320px;column-gap:18px}
-article{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:4px 4px 16px 16px;padding:18px;margin-bottom:18px}
-h2{margin:0;font-size:1.3rem}.v{white-space:pre-line;font-size:1.15rem;line-height:1.9;overflow-wrap:anywhere}small{color:var(--soft)}
-article button{padding:3px 10px;margin:4px 6px 0 0}
-dialog{width:min(520px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;align-items:start}.grid.one{grid-template-columns:minmax(0,680px);justify-content:center}
+article,.poet{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:4px 4px 16px 16px;padding:18px;min-width:0}
+h2{margin:0;font-size:1.3rem}small{color:var(--soft)}.v{white-space:pre-line;font-size:1.15rem;line-height:1.9;overflow-wrap:anywhere}
+.v:before{content:'“';display:block;color:var(--gold);font-size:3rem;line-height:.8}.v:after{content:'”';display:block;text-align:right;color:var(--gold);font-size:3rem;line-height:.6;height:24px}
+article button,article .wa{margin:4px 6px 0 0;padding:4px 10px}
+footer{background:var(--hero);color:#fff;text-align:center;padding:24px}footer a{margin:0 10px;font-size:1.7rem}
+dialog{width:min(520px,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+@media(max-width:700px){#menu{display:block}#links{display:none;order:9;width:100%;flex-direction:column}#links.open{display:flex}}
 </style></head><body>
-<header><h1>काव्य मंच</h1><div id="feat" class="v">शब्द आपके, मंच सबका।</div><p><button id="next">दूसरी पंक्तियाँ</button> <button id="new" class="go">कविता लिखें</button> <button id="auth">Google से Sign in</button> <button id="seed" hidden>शुरुआती कविताएँ जोड़ें</button></p></header>
-<main>
-<input id="q" placeholder="कविता या कवि खोजें (Search)" aria-label="खोजें">
-<div id="tabs"></div><p id="msg" role="status">कविताएँ लोड हो रही हैं…</p><div id="list"></div>
-</main>
-<dialog id="dlg"><h2 id="dh">कविता लिखें</h2>
-<input id="t" placeholder="शीर्षक (Title)" maxlength="120">
-<input id="p" placeholder="कवि का नाम (Poet)" maxlength="60">
-<textarea id="x" rows="8" placeholder="अपनी कविता यहाँ लिखें" maxlength="4000"></textarea>
-<small>केवल अपनी या कॉपीराइट-मुक्त रचना पोस्ट करें।</small><p id="err"></p>
-<button id="save" class="go">Post करें</button> <button id="close">बंद करें</button></dialog>
+<nav><a class="brand" href="#home">काव्य मंच</a><div id="links"><a href="#home">मुख्य</a><a href="#poets">कवि</a><a href="#vedas">वेद</a><a href="#about">हमारे बारे में</a></div>
+<button id="theme" aria-label="Light / dark"><i class="fa-solid fa-circle-half-stroke"></i></button><button id="view" aria-label="Grid / list"><i class="fa-solid fa-table-cells-large"></i></button>
+<button id="auth">Sign in</button><button id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></nav>
+<main><h1 id="head"></h1><p id="intro"></p><p><button id="new" class="go">कविता लिखें</button> <button id="seed" hidden>शुरुआती कविताएँ जोड़ें</button></p>
+<input id="q" placeholder="कविता या कवि खोजें" aria-label="खोजें"><p id="msg" role="status"></p><div id="list" class="grid"></div></main>
+<footer><p>शब्द आपके, मंच सबका।</p><a id="wac" target="_blank" rel="noopener" aria-label="WhatsApp channel"><i class="fa-brands fa-whatsapp"></i></a><a id="ig" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><p><a href="#about" style="font-size:1rem">About</a></p></footer>
+<dialog id="login"><h2>Sign in / नया खाता</h2><p><button id="google" class="go">Google से जारी रखें</button></p>
+<input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password (कम से कम 6 अक्षर)">
+<button id="in">Sign in</button> <button id="up">खाता बनाएँ</button> <button id="lx">बंद करें</button><p id="lerr"></p></dialog>
+<dialog id="dlg"><h2 id="dh"></h2><input id="t" placeholder="शीर्षक" maxlength="120"><input id="p" placeholder="कवि का नाम" maxlength="60"><textarea id="x" rows="8" placeholder="कविता" maxlength="4000"></textarea>
+<small>केवल अपनी या कॉपीराइट-मुक्त रचना पोस्ट करें।</small><p id="err"></p><button id="save" class="go">Post करें</button> <button id="close">बंद करें</button></dialog>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
-// 1. अपनी Firebase config यहाँ चिपकाएँ
 const firebaseConfig = {
   apiKey: "AIzaSyDYJyS8c_Y0UEus5wE6FEynG1d4v55RfBQ",
   authDomain: "kavya-manch.firebaseapp.com",
@@ -49,10 +47,9 @@ const firebaseConfig = {
   appId: "1:46057215095:web:805f0365cbd9a5c18ce272",
   measurementId: "G-4Z167GHNP3"
 };
-// 2. अपना User UID यहाँ लिखें (firestore.rules में भी)
 const ADMIN_UID="G1OvFLxb4NR5ZhBNxZKzeo7iNXs1";
-
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+// अपने links यहाँ डालें
+const WHATSAPP_CHANNEL="", INSTAGRAM="";
 const SEEDS=[
 ["कबीर","बुरा जो देखन मैं चला","बुरा जो देखन मैं चला, बुरा न मिलिया कोय।\nजो दिल खोजा आपना, मुझसे बुरा न कोय॥"],
 ["कबीर","ढाई आखर प्रेम का","पोथी पढ़ि पढ़ि जग मुआ, पंडित भया न कोय।\nढाई आखर प्रेम का, पढ़े सो पंडित होय॥"],
@@ -62,44 +59,56 @@ const SEEDS=[
 ["रामधारी सिंह दिनकर","दिनकर: एक परिचय","राष्ट्रकवि दिनकर (1908–1974) वीर रस और ओज के कवि थे।\nप्रमुख कृतियाँ: रश्मिरथी, कुरुक्षेत्र, हुंकार और उर्वशी।\nउर्वशी के लिए उन्हें ज्ञानपीठ पुरस्कार मिला।"],
 ["मंच की रचना","उठो, समय पुकारता (वीर रस)","उठो कि रात ढल चुकी, समय तुम्हें पुकारता,\nवही शिखर को चूमता, जो हार को नकारता।\nन भाग्य की लकीर से, न भीख से, न दान से,\nमनुष्य का उदय हुआ सदा स्व-स्वाभिमान से।"]
 ];
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=i=>document.getElementById(i);
-let uid=null,admin=false,posts=[],cat='सभी',editing=null,fi=0;
+let uid=null,admin=false,posts=[],editing=null,loaded=false;
 const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
-const all=()=>[...posts].sort((a,b)=>b.at-a.at);
-function btn(label,fn){const b=el('button',label);b.onclick=()=>fn(b);return b}
+const btn=(label,fn)=>{const b=el('button',label);b.onclick=()=>fn(b);return b};
+const route=()=>{const [page,...r]=location.hash.slice(1).split('=');let name='';try{name=decodeURIComponent(r.join('='))}catch{}return{page:page||'home',name}};
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+function card(p){
+ const c=el('article'),who=el('a',p.poet);who.href='#poet='+encodeURIComponent(p.poet);
+ const s=el('small');s.append(who);c.append(el('h2',p.title),s,el('p',p.text,'v'));
+ const w=el('a','','wa');w.innerHTML='<i class="fa-brands fa-whatsapp"></i> Share';w.target='_blank';w.rel='noopener';w.href='https://wa.me/?text='+encodeURIComponent('“'+p.text+'”\n— '+p.poet+'\n'+location.origin);
+ c.append(btn('कॉपी',b=>navigator.clipboard.writeText('“'+p.text+'”\n— '+p.poet).then(()=>b.textContent='कॉपी हो गया')),w);
+ if(uid&&(admin||p.owner===uid))c.append(btn('बदलें',()=>write(p)),btn('हटाएँ',b=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='पक्का हटाएँ?';return}deleteDoc(doc(db,'posts',p.id)).catch(e=>b.textContent=e.code)}));
+ return c}
+const STATIC={about:['हमारे बारे में','काव्य मंच का मक़सद सरल है: कोई भी आए, अपना खाता बनाए, अपनी कविता साझा करे और दूसरे कवियों को पढ़े।'],vedas:['वेद ज्ञान','यह भाग जल्द आ रहा है।']};
 function render(){
- const a=all(),q=$('q').value.toLowerCase();
- const cats=['सभी',...new Set(a.map(p=>p.poet))];if(!cats.includes(cat))cat='सभी';
- $('tabs').replaceChildren(...cats.map(c=>{const b=btn(c,()=>{cat=c;render()});b.setAttribute('aria-pressed',c===cat);return b}));
- const shown=a.filter(p=>(cat==='सभी'||p.poet===cat)&&(p.title+p.poet+p.text).toLowerCase().includes(q));
- $('msg').textContent=shown.length?'':'यहाँ अभी कोई कविता नहीं है। पहली कविता आप लिखें।';
- $('list').replaceChildren(...shown.map(p=>{
-  const c=el('article');c.append(el('h2',p.title),el('small',p.poet+''),el('p',p.text,'v'));
-  c.append(btn('कॉपी करें',b=>navigator.clipboard.writeText(p.text+'\n— '+p.poet).then(()=>b.textContent='कॉपी हो गया',()=>b.textContent='कॉपी नहीं हुआ')));
-  if(admin||p.owner===uid&&uid){
-   c.append(btn('बदलें',()=>open(p)),btn('हटाएँ',async b=>{
-    if(!b.dataset.sure){b.dataset.sure=1;b.textContent='पक्का हटाएँ?';return}
-    try{await deleteDoc(doc(db,'posts',p.id))}catch(e){b.textContent='हटाने की अनुमति नहीं'}}));
-  }
-  return c}));
-}
-function open(p){
- if(!uid){$('msg').textContent='कविता लिखने के लिए पहले Sign in करें।';return}
- editing=p||null;$('dh').textContent=p?'कविता बदलें':'कविता लिखें';$('t').value=p?p.title:'';$('p').value=p?p.poet:'';$('x').value=p?p.text:'';$('err').textContent='';$('dlg').showModal()}
-$('new').onclick=()=>open();$('close').onclick=()=>$('dlg').close();$('q').oninput=render;
-$('next').onclick=()=>{const a=all();if(a.length){const p=a[fi++%a.length];$('feat').textContent=p.text.split('\n').slice(0,2).join('\n')+'\n— '+p.poet}};
-$('auth').onclick=()=>(uid?signOut(auth):signInWithPopup(auth,new GoogleAuthProvider())).catch(e=>$('msg').textContent='Sign in नहीं हुआ: '+e.code);
+ const {page,name}=route(),st=STATIC[page],q=$('q').value.toLowerCase();
+ $('head').textContent=st?st[0]:page==='poets'?'कवि':page==='poet'?name:'सभी कविताएँ';
+ $('intro').textContent=st?st[1]:'';
+ $('q').hidden=!!st;$('new').hidden=!!st;$('new').textContent=page==='poet'?'इस कवि की कविता जोड़ें':'कविता लिखें';
+ const all=[...posts].sort((a,b)=>b.at-a.at);let items=[];
+ if(page==='poets'){items=[...new Set(all.map(p=>p.poet))].filter(n=>n.toLowerCase().includes(q)).map(n=>{const a=el('a','','poet');a.href='#poet='+encodeURIComponent(n);a.append(el('h2',n),el('small',all.filter(p=>p.poet===n).length+' रचनाएँ'));return a})}
+ else if(!st)items=all.filter(p=>(page!=='poet'||p.poet===name)&&(p.title+p.poet+p.text).toLowerCase().includes(q)).map(card);
+ $('list').replaceChildren(...items);
+ if(loaded)$('msg').textContent=st||items.length?'':'अभी कुछ नहीं मिला। पहली कविता आप जोड़ें।';
+ $('seed').hidden=!(admin&&loaded&&!posts.length&&!st)}
+function write(p){
+ if(!uid){$('login').showModal();return}
+ editing=p||null;const r=route();$('dh').textContent=p?'कविता बदलें':'कविता लिखें';$('t').value=p?p.title:'';$('p').value=p?p.poet:r.page==='poet'?r.name:'';$('x').value=p?p.text:'';$('err').textContent='';$('dlg').showModal()}
+$('new').onclick=()=>write();$('close').onclick=()=>$('dlg').close();$('lx').onclick=()=>$('login').close();$('q').oninput=render;
+onhashchange=()=>{$('links').classList.remove('open');$('q').value='';render();scrollTo(0,0)};
+$('menu').onclick=()=>$('links').classList.toggle('open');
+const theme=v=>document.documentElement.dataset.theme=v;theme(get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(v);put('theme',v)};
+$('list').classList.toggle('one',get('view')==='one');$('view').onclick=()=>put('view',$('list').classList.toggle('one')?'one':'grid');
+if(WHATSAPP_CHANNEL)$('wac').href=WHATSAPP_CHANNEL;else $('wac').hidden=true;
+if(INSTAGRAM)$('ig').href=INSTAGRAM;else $('ig').hidden=true;
+$('auth').onclick=()=>uid?signOut(auth):$('login').showModal();
+const login=f=>f().then(()=>$('login').close()).catch(e=>$('lerr').textContent='नहीं हो पाया: '+e.code);
+$('google').onclick=()=>login(()=>signInWithPopup(auth,new GoogleAuthProvider()));
+$('in').onclick=()=>login(()=>signInWithEmailAndPassword(auth,$('em').value,$('pw').value));
+$('up').onclick=()=>login(()=>createUserWithEmailAndPassword(auth,$('em').value,$('pw').value));
 $('save').onclick=async()=>{
  const title=$('t').value.trim(),poet=$('p').value.trim(),text=$('x').value.trim();
- if(!title||!poet||!text){$('err').textContent='शीर्षक, कवि और कविता तीनों भरें।';return}
- $('save').disabled=true;
- const data={title,poet,text,at:editing?editing.at:Date.now(),owner:editing?editing.owner:uid};
- try{await(editing?setDoc(doc(db,'posts',editing.id),data):addDoc(collection(db,'posts'),data));$('dlg').close()}
- catch(e){$('err').textContent='सेव नहीं हुआ: '+e.code}
- $('save').disabled=false;
-};
-const seedButton=()=>$('seed').hidden=!(admin&&!posts.length);
-$('seed').onclick=()=>SEEDS.forEach(([poet,title,text],i)=>setDoc(doc(db,'posts','seed'+i),{poet,title,text,at:7-i,owner:uid}).catch(e=>$('msg').textContent='जोड़ नहीं पाए: '+e.code));
-onAuthStateChanged(auth,u=>{uid=u?u.uid:null;admin=uid===ADMIN_UID;$('auth').textContent=u?'Sign out':'Google से Sign in';seedButton();render();if(u)console.log('UID:',uid)});
-onSnapshot(collection(db,'posts'),s=>{posts=s.docs.map(d=>({...d.data(),id:d.id}));render();seedButton()},e=>$('msg').textContent='कविताएँ लोड नहीं हुईं: '+e.code);
+ if(!title||!poet||!text){$('err').textContent='तीनों खाने भरें।';return}
+ $('save').disabled=true;const data={title,poet,text,at:editing?editing.at:Date.now(),owner:editing?editing.owner:uid};
+ try{await(editing?setDoc(doc(db,'posts',editing.id),data):addDoc(collection(db,'posts'),data));$('dlg').close()}catch(e){$('err').textContent='सेव नहीं हुआ: '+e.code}
+ $('save').disabled=false};
+$('seed').onclick=()=>SEEDS.forEach(([poet,title,text],i)=>setDoc(doc(db,'posts','seed'+i),{poet,title,text,at:7-i,owner:uid}).catch(e=>$('msg').textContent=e.code));
+onAuthStateChanged(auth,u=>{uid=u?u.uid:null;admin=uid===ADMIN_UID;$('auth').textContent=u?'Sign out':'Sign in';render()});
+$('msg').textContent='लोड हो रहा है…';
+onSnapshot(collection(db,'posts'),s=>{posts=s.docs.map(d=>({...d.data(),id:d.id}));loaded=true;render()},e=>$('msg').textContent='लोड नहीं हुआ: '+e.code);
 </script></body></html>
