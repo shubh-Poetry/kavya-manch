@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>काव्य मंच</title><meta name="description" content="अपनी कविता साझा करें और कवियों की रचनाएँ पढ़ें।">
+<title>काव्य मंच · Kavya Manch</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2230%22%20height%3D%2230%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23f5a623%22%20d%3D%22M16%202c5%206%206%2010%200%2015-6-5-5-9%200-15zM3%2019h26c-2%207-7%2011-13%2011S5%2026%203%2019z%22/%3E%3C/svg%3E"><meta name="description" content="अपनी कविता साझा करें और कवियों की रचनाएँ पढ़ें।">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
@@ -22,22 +22,28 @@ article button,article .wa{margin:4px 6px 0 0;padding:4px 10px}
 footer{background:var(--hero);color:#fff;text-align:center;padding:24px}footer a{margin:0 10px;font-size:1.7rem}
 dialog{width:min(520px,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px}
 @media(max-width:700px){#menu{display:block}#links{display:none;order:9;width:100%;flex-direction:column}#links.open{display:flex}}
+select{font:inherit;width:100%;padding:8px;margin-bottom:10px;background:var(--card);color:var(--ink)}
+.brand svg{vertical-align:middle}#tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#tags [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#bot{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;font-size:1.4rem;z-index:3}
+#log{max-height:45vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 </style></head><body>
-<nav><a class="brand" href="#home">काव्य मंच</a><div id="links"><a href="#home">मुख्य</a><a href="#poets">कवि</a><a href="#vedas">वेद</a><a href="#about">हमारे बारे में</a></div>
+<nav><a class="brand" href="#home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#f5a623" d="M16 2c5 6 6 10 0 15-6-5-5-9 0-15zM3 19h26c-2 7-7 11-13 11S5 26 3 19z"/></svg> <span id="bn">काव्य मंच</span></a><div id="links"><a href="#home">मुख्य</a><a href="#poets">कवि</a><a href="#vedas">वेद</a><a href="#about">हमारे बारे में</a></div>
 <button id="theme" aria-label="Light / dark"><i class="fa-solid fa-circle-half-stroke"></i></button><button id="view" aria-label="Grid / list"><i class="fa-solid fa-table-cells-large"></i></button>
-<button id="auth">Sign in</button><button id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></nav>
+<button id="lang">English</button><button id="auth">Sign in</button><button id="menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></nav>
 <main><h1 id="head"></h1><p id="intro"></p><p><button id="new" class="go">कविता लिखें</button> <button id="seed" hidden>शुरुआती कविताएँ जोड़ें</button></p>
-<input id="q" placeholder="कविता या कवि खोजें" aria-label="खोजें"><p id="msg" role="status"></p><div id="list" class="grid"></div></main>
-<footer><p>शब्द आपके, मंच सबका।</p><a id="wac" target="_blank" rel="noopener" aria-label="WhatsApp channel"><i class="fa-brands fa-whatsapp"></i></a><a id="ig" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><p><a href="#about" style="font-size:1rem">About</a></p></footer>
+<input id="q" placeholder="कविता या कवि खोजें" aria-label="खोजें"><div id="tags"></div><p id="msg" role="status"></p><div id="list" class="grid"></div></main>
+<button id="bot" class="go" aria-label="AI helper"><i class="fa-solid fa-robot"></i></button><dialog id="chat"><h2 id="ch"></h2><div id="log"></div><input id="ask" maxlength="500"><button id="send" class="go"></button> <button id="cx">✕</button></dialog>
+<footer><p id="motto">शब्द आपके, मंच सबका।</p><a id="wac" target="_blank" rel="noopener" aria-label="WhatsApp channel"><i class="fa-brands fa-whatsapp"></i></a><a id="ig" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><p><a href="#about" style="font-size:1rem">About</a></p></footer>
 <dialog id="login"><h2>Sign in / नया खाता</h2><p><button id="google" class="go">Google से जारी रखें</button></p>
 <input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password (कम से कम 6 अक्षर)">
 <button id="in">Sign in</button> <button id="up">खाता बनाएँ</button> <button id="lx">बंद करें</button><p id="lerr"></p></dialog>
-<dialog id="dlg"><h2 id="dh"></h2><input id="t" placeholder="शीर्षक" maxlength="120"><input id="p" placeholder="कवि का नाम" maxlength="60"><textarea id="x" rows="8" placeholder="कविता" maxlength="4000"></textarea>
+<dialog id="dlg"><h2 id="dh"></h2><input id="t" placeholder="शीर्षक" maxlength="120"><input id="p" placeholder="कवि का नाम" maxlength="60"><select id="tg"></select><textarea id="x" rows="8" placeholder="कविता" maxlength="4000"></textarea>
 <small>केवल अपनी या कॉपीराइट-मुक्त रचना पोस्ट करें।</small><p id="err"></p><button id="save" class="go">Post करें</button> <button id="close">बंद करें</button></dialog>
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.2.0/firebase-app.js';
+import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'https://www.gstatic.com/firebasejs/12.2.0/firebase-app-check.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.2.0/firebase-auth.js';
+import {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.2.0/firebase-firestore.js';
 const firebaseConfig = {
   apiKey: "AIzaSyDYJyS8c_Y0UEus5wE6FEynG1d4v55RfBQ",
   authDomain: "kavya-manch.firebaseapp.com",
@@ -59,6 +65,24 @@ const SEEDS=[
 ["रामधारी सिंह दिनकर","दिनकर: एक परिचय","राष्ट्रकवि दिनकर (1908–1974) वीर रस और ओज के कवि थे।\nप्रमुख कृतियाँ: रश्मिरथी, कुरुक्षेत्र, हुंकार और उर्वशी।\nउर्वशी के लिए उन्हें ज्ञानपीठ पुरस्कार मिला।"],
 ["मंच की रचना","उठो, समय पुकारता (वीर रस)","उठो कि रात ढल चुकी, समय तुम्हें पुकारता,\nवही शिखर को चूमता, जो हार को नकारता।\nन भाग्य की लकीर से, न भीख से, न दान से,\nमनुष्य का उदय हुआ सदा स्व-स्वाभिमान से।"]
 ];
+
+// AI helper: reCAPTCHA Enterprise site key यहाँ डालें
+const RECAPTCHA_KEY="";
+const W=[["William Shakespeare","Sonnet 18","Shall I compare thee to a summer’s day?\nThou art more lovely and more temperate.\n#love"],
+["William Wordsworth","Daffodils","I wandered lonely as a cloud\nThat floats on high o’er vales and hills,\nWhen all at once I saw a crowd,\nA host, of golden daffodils;\n#nature"],
+["Emily Dickinson","Hope","“Hope” is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all,\n#philosophy"],
+["John Keats","Endymion","A thing of beauty is a joy for ever:\nIts loveliness increases; it will never\nPass into nothingness;\n#nature"],
+["Fyodor Dostoevsky","The Brothers Karamazov (prose, tr. Garnett)","Above all, don’t lie to yourself.\n#philosophy"]];
+const TAGS=[['philosophy','दर्शन','Philosophy'],['love','प्रेम','Love'],['veer','वीर रस','Valour'],['nature','प्रकृति','Nature'],['devotion','भक्ति','Devotion']];
+const ALIAS={'कबीर':'kabir','रहीम':'rahim','मिर्ज़ा ग़ालिब':'mirza ghalib','भारतेंदु हरिश्चंद्र':'bhartendu harishchandra','रामधारी सिंह दिनकर':'ramdhari singh dinkar','William Shakespeare':'शेक्सपियर','William Wordsworth':'वर्ड्सवर्थ','Emily Dickinson':'एमिली डिकिन्सन','John Keats':'कीट्स','Fyodor Dostoevsky':'दोस्तोएव्स्की'};
+const VEDAS=[['ऋग्वेद','Rigveda','सबसे प्राचीन वेद। 10 मंडलों में 1028 सूक्त, जिनमें अग्नि, इंद्र, वरुण आदि की स्तुतियाँ और सृष्टि पर प्रश्न (नासदीय सूक्त) हैं।','The oldest Veda: 1,028 hymns in 10 books, praising Agni, Indra, Varuna and others, and asking about creation (Nasadiya Sukta).'],
+['यजुर्वेद','Yajurveda','यज्ञ की विधियों के मंत्र। इसकी दो परंपराएँ हैं: शुक्ल और कृष्ण। ईशावास्य उपनिषद शुक्ल यजुर्वेद का अंश है।','Formulas for performing rituals, in two traditions, Shukla (White) and Krishna (Black). The Isha Upanishad belongs to the White Yajurveda.'],
+['सामवेद','Samaveda','गाए जाने वाले मंत्र, जिनमें अधिकांश ऋग्वेद से लिए गए हैं। भारतीय संगीत की प्राचीन जड़ माना जाता है।','Verses set to melody, mostly drawn from the Rigveda, and regarded as an early root of Indian music.'],
+['अथर्ववेद','Atharvaveda','दैनिक जीवन, स्वास्थ्य, शांति, परिवार और समाज से जुड़े मंत्र, साथ में दार्शनिक सूक्त।','Hymns on daily life, healing, peace, family and society, along with philosophical hymns.']];
+let lang='hi',tag='';
+const L=(h,e)=>lang==='hi'?h:e;
+const tagOf=p=>(p.text.match(/\n#(\w+)\s*$/)||[])[1]||'';
+const body=p=>p.text.replace(/\n#\w+\s*$/,'');
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=i=>document.getElementById(i);
 let uid=null,admin=false,posts=[],editing=null,loaded=false;
@@ -68,28 +92,36 @@ const route=()=>{const [page,...r]=location.hash.slice(1).split('=');let name=''
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 function card(p){
  const c=el('article'),who=el('a',p.poet);who.href='#poet='+encodeURIComponent(p.poet);
- const s=el('small');s.append(who);c.append(el('h2',p.title),s,el('p',p.text,'v'));
- const w=el('a','','wa');w.innerHTML='<i class="fa-brands fa-whatsapp"></i> Share';w.target='_blank';w.rel='noopener';w.href='https://wa.me/?text='+encodeURIComponent('“'+p.text+'”\n— '+p.poet+'\n'+location.origin);
- c.append(btn('कॉपी',b=>navigator.clipboard.writeText('“'+p.text+'”\n— '+p.poet).then(()=>b.textContent='कॉपी हो गया')),w);
- if(uid&&(admin||p.owner===uid))c.append(btn('बदलें',()=>write(p)),btn('हटाएँ',b=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='पक्का हटाएँ?';return}deleteDoc(doc(db,'posts',p.id)).catch(e=>b.textContent=e.code)}));
+ const s=el('small');s.append(who);c.append(el('h2',p.title),s,el('p',body(p),'v'));
+ const w=el('a','','wa');w.innerHTML='<i class="fa-brands fa-whatsapp"></i> Share';w.target='_blank';w.rel='noopener';w.href='https://wa.me/?text='+encodeURIComponent('“'+body(p)+'”\n— '+p.poet+'\n'+location.origin);
+ const tn=TAGS.find(t=>t[0]===tagOf(p));if(tn)s.append(' · '+L(tn[1],tn[2]));
+ c.append(btn(L('कॉपी','Copy'),b=>navigator.clipboard.writeText('“'+body(p)+'”\n— '+p.poet).then(()=>b.textContent=L('कॉपी हो गया','Copied'))),w);
+ if(uid&&(admin||p.owner===uid))c.append(btn(L('बदलें','Edit'),()=>write(p)),btn(L('हटाएँ','Delete'),b=>{if(!b.dataset.s){b.dataset.s=1;b.textContent=L('पक्का हटाएँ?','Confirm delete?');return}deleteDoc(doc(db,'posts',p.id)).catch(e=>b.textContent=e.code)}));
  return c}
-const STATIC={about:['हमारे बारे में','काव्य मंच का मक़सद सरल है: कोई भी आए, अपना खाता बनाए, अपनी कविता साझा करे और दूसरे कवियों को पढ़े।'],vedas:['वेद ज्ञान','यह भाग जल्द आ रहा है।']};
 function render(){
- const {page,name}=route(),st=STATIC[page],q=$('q').value.toLowerCase();
- $('head').textContent=st?st[0]:page==='poets'?'कवि':page==='poet'?name:'सभी कविताएँ';
- $('intro').textContent=st?st[1]:'';
- $('q').hidden=!!st;$('new').hidden=!!st;$('new').textContent=page==='poet'?'इस कवि की कविता जोड़ें':'कविता लिखें';
- const all=[...posts].sort((a,b)=>b.at-a.at);let items=[];
- if(page==='poets'){items=[...new Set(all.map(p=>p.poet))].filter(n=>n.toLowerCase().includes(q)).map(n=>{const a=el('a','','poet');a.href='#poet='+encodeURIComponent(n);a.append(el('h2',n),el('small',all.filter(p=>p.poet===n).length+' रचनाएँ'));return a})}
- else if(!st)items=all.filter(p=>(page!=='poet'||p.poet===name)&&(p.title+p.poet+p.text).toLowerCase().includes(q)).map(card);
+ const {page,name}=route(),q=$('q').value.toLowerCase().trim(),st=page==='about'||page==='vedas';
+ document.documentElement.lang=lang;
+ $('bn').textContent=L('काव्य मंच','Kavya Manch');$('lang').textContent=L('English','हिन्दी');$('motto').textContent=L('शब्द आपके, मंच सबका।','Your words, everyone’s stage.');
+ [...$('links').children].forEach((a,i)=>a.textContent=L(['मुख्य','कवि','वेद','हमारे बारे में'],['Home','Poets','Vedas','About'])[i]);
+ $('head').textContent=page==='about'?L('हमारे बारे में','About'):page==='vedas'?L('वेद ज्ञान','The four Vedas'):page==='poets'?L('कवि','Poets'):page==='poet'?name:L('सभी कविताएँ','All poems');
+ $('intro').textContent=page==='about'?L('कोई भी आए, अपना खाता बनाए, अपनी कविता साझा करे और दूसरे कवियों को पढ़े।','Anyone can create an account, share their poetry and read other poets.'):page==='vedas'?L('हर वेद का संक्षिप्त परिचय।','A short introduction to each Veda.'):'';
+ $('q').hidden=$('new').hidden=$('tags').hidden=st;$('q').placeholder=L('कविता, कवि या विषय खोजें','Search poem, poet or topic');
+ $('new').textContent=page==='poet'?L('इस कवि की कविता जोड़ें','Add a poem by this poet'):L('कविता लिखें','Write a poem');$('auth').textContent=uid?'Sign out':'Sign in';$('seed').textContent=L('नई शुरुआती कविताएँ जोड़ें','Add new starter poems');
+ $('tags').replaceChildren(...TAGS.map(t=>{const x=btn(L(t[1],t[2]),()=>{tag=tag===t[0]?'':t[0];render()});x.setAttribute('aria-pressed',tag===t[0]);return x}));
+ const all=[...posts].sort((a,b)=>b.at-a.at);
+ const hit=p=>{const t=TAGS.find(t=>t[0]===tagOf(p))||[];return(!tag||t[0]===tag)&&[p.title,p.poet,ALIAS[p.poet],body(p),...t].join(' ').toLowerCase().includes(q)};
+ let items=[];
+ if(page==='vedas'){items=VEDAS.map(v=>{const c=el('article');c.append(el('h2',L(v[0],v[1])),el('p',L(v[2],v[3])));return c});const c=el('article'),a=el('a',L('आगे पढ़ें: वैदिक हेरिटेज पोर्टल (IGNCA, संस्कृति मंत्रालय) ↗','Read further: Vedic Heritage Portal (IGNCA, Ministry of Culture) ↗'));a.href='https://vedicheritage.gov.in/';a.target='_blank';a.rel='noopener';c.append(a);items.push(c)}
+ else if(page==='poets')items=[...new Set(all.filter(hit).map(p=>p.poet))].map(n=>{const a=el('a','','poet');a.href='#poet='+encodeURIComponent(n);a.append(el('h2',n),el('small',all.filter(p=>p.poet===n).length+L(' रचनाएँ',' works')));return a});
+ else if(!st)items=all.filter(p=>(page!=='poet'||p.poet===name)&&hit(p)).map(card);
  $('list').replaceChildren(...items);
- if(loaded)$('msg').textContent=st||items.length?'':'अभी कुछ नहीं मिला। पहली कविता आप जोड़ें।';
- $('seed').hidden=!(admin&&loaded&&!posts.length&&!st)}
+ if(loaded)$('msg').textContent=st||items.length?'':L('कुछ नहीं मिला।','Nothing found.');
+ $('seed').hidden=!(admin&&loaded&&!st&&!posts.some(p=>/^w\d/.test(p.id)))}
 function write(p){
  if(!uid){$('login').showModal();return}
- editing=p||null;const r=route();$('dh').textContent=p?'कविता बदलें':'कविता लिखें';$('t').value=p?p.title:'';$('p').value=p?p.poet:r.page==='poet'?r.name:'';$('x').value=p?p.text:'';$('err').textContent='';$('dlg').showModal()}
+ editing=p||null;const r=route();$('dh').textContent=p?L('कविता बदलें','Edit poem'):L('कविता लिखें','Write a poem');$('t').value=p?p.title:'';$('p').value=p?p.poet:r.page==='poet'?r.name:'';$('x').value=p?body(p):'';$('tg').replaceChildren(new Option(L('विषय (वैकल्पिक)','Topic (optional)'),''),...TAGS.map(t=>new Option(L(t[1],t[2]),t[0])));$('tg').value=p?tagOf(p):'';$('err').textContent='';$('dlg').showModal()}
 $('new').onclick=()=>write();$('close').onclick=()=>$('dlg').close();$('lx').onclick=()=>$('login').close();$('q').oninput=render;
-onhashchange=()=>{$('links').classList.remove('open');$('q').value='';render();scrollTo(0,0)};
+onhashchange=()=>{$('links').classList.remove('open');$('q').value='';document.startViewTransition?document.startViewTransition(render):render();scrollTo(0,0)};
 $('menu').onclick=()=>$('links').classList.toggle('open');
 const theme=v=>document.documentElement.dataset.theme=v;theme(get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(v);put('theme',v)};
@@ -102,13 +134,24 @@ $('google').onclick=()=>login(()=>signInWithPopup(auth,new GoogleAuthProvider())
 $('in').onclick=()=>login(()=>signInWithEmailAndPassword(auth,$('em').value,$('pw').value));
 $('up').onclick=()=>login(()=>createUserWithEmailAndPassword(auth,$('em').value,$('pw').value));
 $('save').onclick=async()=>{
- const title=$('t').value.trim(),poet=$('p').value.trim(),text=$('x').value.trim();
- if(!title||!poet||!text){$('err').textContent='तीनों खाने भरें।';return}
+ const title=$('t').value.trim(),poet=$('p').value.trim(),text=$('x').value.trim()+($('tg').value?'\n#'+$('tg').value:'');
+ if(!title||!poet||!$('x').value.trim()){$('err').textContent='तीनों खाने भरें।';return}
  $('save').disabled=true;const data={title,poet,text,at:editing?editing.at:Date.now(),owner:editing?editing.owner:uid};
  try{await(editing?setDoc(doc(db,'posts',editing.id),data):addDoc(collection(db,'posts'),data));$('dlg').close()}catch(e){$('err').textContent='सेव नहीं हुआ: '+e.code}
  $('save').disabled=false};
-$('seed').onclick=()=>SEEDS.forEach(([poet,title,text],i)=>setDoc(doc(db,'posts','seed'+i),{poet,title,text,at:7-i,owner:uid}).catch(e=>$('msg').textContent=e.code));
-onAuthStateChanged(auth,u=>{uid=u?u.uid:null;admin=uid===ADMIN_UID;$('auth').textContent=u?'Sign out':'Sign in';render()});
+$('seed').onclick=()=>(posts.length?W:[...SEEDS,...W]).forEach(([poet,title,text])=>{const i=W.findIndex(w=>w[1]===title),id=i<0?'seed'+SEEDS.findIndex(x=>x[1]===title):'w'+i;setDoc(doc(db,'posts',id),{poet,title,text,at:i<0?10:5-i,owner:uid}).catch(e=>$('msg').textContent=e.code)});
+lang=get('lang')||'hi';$('lang').onclick=()=>{lang=L('en','hi');put('lang',lang);render()};
+if(RECAPTCHA_KEY)initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true});
+let convo;const say=t=>{const p=el('p',t);$('log').append(p);p.scrollIntoView();return p};
+$('bot').onclick=()=>{$('ch').textContent=L('AI सहायक: शब्दों के अर्थ पूछें','AI helper: ask for meanings');$('send').textContent=L('पूछें','Ask');$('chat').showModal()};$('cx').onclick=()=>$('chat').close();
+$('send').onclick=async()=>{const q=$('ask').value.trim();if(!q)return;
+ if(!uid||!RECAPTCHA_KEY){say(!uid?L('पहले Sign in करें।','Please sign in first.'):L('AI सहायक अभी चालू नहीं है।','The AI helper is not set up yet.'));return}
+ $('ask').value='';say('🙂 '+q);const out=say('…');$('send').disabled=true;
+ try{if(!convo){const m=await import('https://www.gstatic.com/firebasejs/12.2.0/firebase-ai.js');convo=m.getGenerativeModel(m.getAI(app,{backend:new m.GoogleAIBackend()}),{model:'gemini-3.8-flash',systemInstruction:'You help readers of a poetry site with meanings of words and poems in Hindi, Urdu and English. Reply briefly, in the language of the question. Do not reproduce copyrighted poems.'}).startChat()}
+  out.textContent=(await convo.sendMessage(q)).response.text()}catch(e){out.textContent=L('जवाब नहीं मिला: ','No answer: ')+(e.code||e.message)}
+ $('send').disabled=false};
+$('ask').onkeydown=e=>{if(e.key==='Enter'&&!$('send').disabled)$('send').click()};
+onAuthStateChanged(auth,u=>{uid=u?u.uid:null;admin=uid===ADMIN_UID;render()});
 $('msg').textContent='लोड हो रहा है…';
 onSnapshot(collection(db,'posts'),s=>{posts=s.docs.map(d=>({...d.data(),id:d.id}));loaded=true;render()},e=>$('msg').textContent='लोड नहीं हुआ: '+e.code);
 </script></body></html>
